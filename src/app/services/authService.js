@@ -4,22 +4,22 @@ export const authService = {
   login: (email, password) => {
     // Mock authentication - in a real app, this would call an API
 
-    if (email === 'admin@university.edu' && password === 'admin123') {
+    if (email === 'admin@klu.in' && password === 'admin123') {
       const user = {
         id: 'admin1',
         name: 'Admin User',
-        email: 'admin@university.edu',
+        email: 'admin@klu.in',
         role: 'admin',
         department: 'Administration'
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
       return user;
 
-    } else if (email === 'harsha@university.edu' && password === 'student123') {
+    } else if (email === 'chetan@klu.in' && password === 'student123') {
       const user = {
         id: 'S001',
-        name: 'Harsha',
-        email: 'harsha@university.edu',
+        name: 'Chetan',
+        email: 'chetan@klu.in',
         role: 'student',
         studentId: 'S001',
         department: 'Computer Science'
@@ -27,11 +27,11 @@ export const authService = {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
       return user;
 
-    } else if (email === 'shyam@university.edu' && password === 'student123') {
+    } else if (email === 'surya@klu.in' && password === 'student123') {
       const user = {
         id: 'S002',
-        name: 'Shyam',
-        email: 'shyam@university.edu',
+        name: 'Surya',
+        email: 'surya@klu.in',
         role: 'student',
         studentId: 'S002',
         department: 'Computer Science'
@@ -39,11 +39,11 @@ export const authService = {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
       return user;
 
-    } else if (email === 'yaswanth@university.edu' && password === 'student123') {
+    } else if (email === 'satish@klu.in' && password === 'student123') {
       const user = {
         id: 'S003',
-        name: 'Yaswanth',
-        email: 'yaswanth@university.edu',
+        name: 'Satish',
+        email: 'satish@klu.in',
         role: 'student',
         studentId: 'S003',
         department: 'Computer Science'

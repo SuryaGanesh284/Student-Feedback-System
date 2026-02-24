@@ -1,42 +1,42 @@
 export const mockCourses = [
   {
     id: '1',
-    code: 'CS101',
-    name: 'Introduction to Computer Science',
-    instructor: 'Dr. Harsha Ganesh',
-    department: 'Computer Science',
+    code: 'CSE110',
+    name: 'Programming Fundamentals',
+    instructor: 'Dr. Anil Kumar',
+    department: 'Computer Science and Engineering',
     semester: 'ODD SEM 2026'
   },
   {
     id: '2',
-    code: 'MATH201',
-    name: 'Advanced Calculus',
-    instructor: 'Prof. Shyam Chandu',
+    code: 'MAT210',
+    name: 'Linear Algebra',
+    instructor: 'Prof. Kavitha Reddy',
     department: 'Mathematics',
     semester: 'ODD SEM 2026'
   },
   {
     id: '3',
-    code: 'ENG102',
-    name: 'English Composition',
-    instructor: 'Dr. Yaswanth',
-    department: 'English',
+    code: 'ENG120',
+    name: 'Technical Communication',
+    instructor: 'Dr. Ramesh Varma',
+    department: 'Humanities',
     semester: 'ODD SEM 2026'
   },
   {
     id: '4',
-    code: 'PHYS301',
-    name: 'Quantum Mechanics',
-    instructor: 'Dr. B.Venkateswarulu',
+    code: 'PHY310',
+    name: 'Electromagnetic Theory',
+    instructor: 'Dr. Suresh Babu',
     department: 'Physics',
     semester: 'ODD SEM 2026'
   },
   {
     id: '5',
-    code: 'BIO150',
-    name: 'Cell Biology',
-    instructor: 'Prof. Dhoni',
-    department: 'Biology',
+    code: 'BIO160',
+    name: 'Genetics and Evolution',
+    instructor: 'Prof. Meena Rao',
+    department: 'Biological Sciences',
     semester: 'ODD SEM 2026'
   }
 ];
@@ -44,33 +44,33 @@ export const mockCourses = [
 export const mockInstructors = [
   {
     id: '1',
-    name: 'Dr. Harsha Ganesh',
-    department: 'Computer Science',
-    courses: ['CS101', 'CS201', 'CS301']
+    name: 'Dr. Anil Kumar',
+    department: 'Computer Science and Engineering',
+    courses: ['CSE110', 'CSE210', 'CSE310']
   },
   {
     id: '2',
-    name: 'Prof. Shyam Chandu',
+    name: 'Prof. Kavitha Reddy',
     department: 'Mathematics',
-    courses: ['MATH201', 'MATH301']
+    courses: ['MAT210', 'MAT320']
   },
   {
     id: '3',
-    name: 'Dr. Yaswanth',
-    department: 'English',
-    courses: ['ENG102', 'ENG205']
+    name: 'Dr. Ramesh Varma',
+    department: 'Humanities',
+    courses: ['ENG120', 'ENG220']
   },
   {
     id: '4',
-    name: 'Dr. B.Venkateswarulu',
+    name: 'Dr. Suresh Babu',
     department: 'Physics',
-    courses: ['PHYS301', 'PHYS401']
+    courses: ['PHY310', 'PHY410']
   },
   {
     id: '5',
-    name: 'Prof. Dhoni',
-    department: 'Biology',
-    courses: ['BIO150', 'BIO250']
+    name: 'Prof. Meena Rao',
+    department: 'Biological Sciences',
+    courses: ['BIO160', 'BIO260']
   }
 ];
 
@@ -123,7 +123,7 @@ export const mockFeedbacks = [
     studentId: 'S002',
     type: 'instructor',
     targetId: '1',
-    targetName: 'Dr. Harsha Ganesh',
+    targetName: 'Dr. Surya',
     rating: 5,
     comments: 'Very knowledgeable and approachable instructor.',
     timestamp: '2026-02-19T14:20:00Z'
@@ -154,7 +154,7 @@ export const mockFeedbacks = [
     studentId: 'S004',
     type: 'instructor',
     targetId: '2',
-    targetName: 'Prof. Shyam Chandu',
+    targetName: 'Prof. Chetan',
     rating: 5,
     comments: 'Makes complex topics easy to understand.',
     timestamp: '2026-02-16T16:00:00Z'
