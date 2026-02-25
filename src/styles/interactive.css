@@ -1,0 +1,133 @@
+/* Interactive global styles: modern cards, header, buttons, and theme toggle */
+@import './fonts.css';
+
+:root{
+  --bg: linear-gradient(180deg,#f7fbff 0%, #eef6ff 100%);
+  --surface: #ffffff;
+  --muted: #64748b;
+  --accent: linear-gradient(90deg,#6366f1,#06b6d4);
+  --glass: rgba(255,255,255,0.6);
+  --radius: 12px;
+  --shadow-sm: 0 6px 18px rgba(16,24,40,0.06);
+  --shadow-md: 0 10px 30px rgba(2,6,23,0.12);
+  --glass-border: rgba(99,102,241,0.12);
+
+}
+
+/* Apply base styles globally so the interactive theme affects all pages */
+html,body,#root{
+  height:100%;
+}
+
+body{
+  margin:0;
+  min-height:100%;
+  background: var(--bg);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  color: #0f172a;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Optional container class components can use; still supported */
+.app-root{min-height:100%}
+
+.header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:20px 28px;
+  background: transparent;
+}
+
+.brand{
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+
+.logo{
+  width:44px;height:44px;border-radius:10px;
+  background:var(--accent);
+  box-shadow: var(--shadow-md);
+  display:flex;align-items:center;justify-content:center;color:white;font-weight:700;
+}
+
+.search{
+  flex:1;max-width:640px;display:flex;align-items:center;gap:8px;
+  padding:10px 14px;background:var(--surface);border-radius:10px;box-shadow:var(--shadow-sm);
+  border:1px solid var(--glass-border);
+}
+
+.search input{border:0;outline:none;background:transparent;width:100%;font-size:14px;color:inherit}
+
+.controls{display:flex;gap:12px;align-items:center}
+
+.toggle{
+  width:52px;height:32px;border-radius:999px;padding:4px;background:linear-gradient(180deg,#fff,#f3f4f6);display:inline-flex;align-items:center;cursor:pointer;border:1px solid rgba(15,23,42,0.04);
+}
+
+.toggle .knob{width:24px;height:24px;border-radius:999px;background:white;box-shadow:0 6px 12px rgba(2,6,23,0.08);transform:translateX(0);transition:transform .24s ease}
+.toggle[data-on='true']{background:var(--accent)}
+.toggle[data-on='true'] .knob{transform:translateX(20px)}
+
+.container{max-width:1100px;margin:24px auto;padding:20px}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+
+.card{background:var(--surface);border-radius:var(--radius);padding:18px;border:1px solid rgba(15,23,42,0.04);box-shadow:var(--shadow-sm);transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+
+.card .title{font-weight:600;margin-bottom:8px}
+.card .meta{color:var(--muted);font-size:13px}
+
+.cta{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:10px;background:var(--accent);color:white;font-weight:600;border:0;cursor:pointer;box-shadow:0 8px 24px rgba(99,102,241,0.18);transition:transform .14s ease}
+.cta:active{transform:translateY(1px)}
+
+.search-skeleton{height:44px;background:linear-gradient(90deg,#f0f7ff,#ffffff);border-radius:10px}
+
+/* Responsive */
+@media (max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.grid{grid-template-columns:1fr}.header{flex-direction:column;align-items:stretch}.search{width:100%}}
+
+/* Dark mode: toggled by adding .dark on html or body */
+.dark .app-root{background:linear-gradient(180deg,#071129 0%,#021027 100%);color:#e6eef8}
+.dark .card{background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.04);}
+.dark .search{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.04)}
+
+/* Form and button utilities */
+.form-input{
+  width:100%;
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid rgba(15,23,42,0.06);
+  background:transparent;
+  font-size:14px;
+}
+.form-input:focus{outline:none;box-shadow:0 6px 20px rgba(99,102,241,0.12);border-color:rgba(99,102,241,0.3)}
+
+.btn{padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,#6366f1,#06b6d4);color:white;border:0;cursor:pointer;font-weight:600}
+.btn-outline{padding:8px 12px;border-radius:10px;background:transparent;border:1px solid rgba(15,23,42,0.06);cursor:pointer}
+
+/* Select styles for native selects used in forms */
+.form-select{
+  width:100%;
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid rgba(15,23,42,0.06);
+  background:transparent;
+  font-size:14px;
+  appearance:none;
+}
+.form-select:focus{outline:none;box-shadow:0 6px 20px rgba(99,102,241,0.08);border-color:rgba(99,102,241,0.25)}
+
+/* Table styles */
+.table-container{width:100%;overflow-x:auto}
+.table{width:100%;border-collapse:collapse;font-size:14px}
+.table th,.table td{padding:10px 12px;border-bottom:1px solid rgba(15,23,42,0.06);text-align:left}
+.table th{font-weight:600;color:#0f172a}
+.table tr:hover{background:rgba(15,23,42,0.02)}
+.table-caption{color:var(--muted);margin-top:12px;font-size:13px}
+
+

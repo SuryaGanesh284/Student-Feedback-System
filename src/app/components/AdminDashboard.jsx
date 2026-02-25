@@ -136,68 +136,47 @@ export default function AdminDashboard() {
     new Date(timestamp).toLocaleDateString();
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div>
 
       {/* HEADER */}
-      <header className="bg-white border-b sticky top-0 z-10">
-        <div className="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
-          <div>
-            <h1 className="text-2xl font-bold">Admin Dashboard</h1>
-          </div>
-          <Button variant="outline" onClick={handleLogout}>
-            <LogOut className="h-4 w-4 mr-2" />
+      <header className="header">
+        <div className="brand">
+          <div style={{fontSize:18,fontWeight:700}}>Admin Dashboard</div>
+        </div>
+        <div>
+          <button className="btn-outline" onClick={handleLogout}>
+            <LogOut style={{width:16,height:16,marginRight:8}} />
             Logout
-          </Button>
+          </button>
         </div>
       </header>
 
-      <div className="max-w-7xl mx-auto px-4 py-8">
+      <div className="container">
 
         {/* STATS */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-          <Card>
-            <CardHeader>
-              <CardDescription>Total Feedbacks</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="text-3xl font-bold">
-                {analytics.totalFeedbacks}
-              </div>
-            </CardContent>
-          </Card>
+        <div className="grid" style={{gridTemplateColumns:'repeat(4,1fr)',gap:18,marginBottom:20}}>
+          <div className="card">
+            <div style={{color:'#64748b'}}>Total Feedbacks</div>
+            <div style={{fontSize:28,fontWeight:700,marginTop:8}}>{analytics.totalFeedbacks}</div>
+          </div>
 
-          <Card>
-            <CardHeader>
-              <CardDescription>Average Rating</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="text-3xl font-bold">
-                {analytics.averageRating}
-              </div>
-            </CardContent>
-          </Card>
+          <div className="card">
+            <div style={{color:'#64748b'}}>Average Rating</div>
+            <div style={{fontSize:28,fontWeight:700,marginTop:8}}>{analytics.averageRating}</div>
+          </div>
 
-          <Card>
-            <CardHeader>
-              <CardDescription>Response Rate</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="text-3xl font-bold">
-                {analytics.responseRate}%
-              </div>
-            </CardContent>
-          </Card>
+          <div className="card">
+            <div style={{color:'#64748b'}}>Response Rate</div>
+            <div style={{fontSize:28,fontWeight:700,marginTop:8}}>{analytics.responseRate}%</div>
+          </div>
 
-          <Card>
-            <CardHeader>
-              <CardDescription>Active Students</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="text-3xl font-bold">3</div>
-            </CardContent>
-          </Card>
+          <div className="card">
+            <div style={{color:'#64748b'}}>Active Students</div>
+            <div style={{fontSize:28,fontWeight:700,marginTop:8}}>3</div>
+          </div>
         </div>
 
+        {/* Keep charts and tabs as-is for now, wrapped in our container */}
         <Tabs defaultValue="overview" className="space-y-6">
           <TabsList>
             <TabsTrigger value="overview">Overview</TabsTrigger>
@@ -205,9 +184,7 @@ export default function AdminDashboard() {
             <TabsTrigger value="categories">By Category</TabsTrigger>
           </TabsList>
 
-          {/* OVERVIEW */}
           <TabsContent value="overview">
-
             <Card>
               <CardHeader>
                 <CardTitle>Feedback Trends</CardTitle>
@@ -228,8 +205,7 @@ export default function AdminDashboard() {
               </CardContent>
             </Card>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
-
+            <div className="grid" style={{gridTemplateColumns:'repeat(2,1fr)',gap:18,marginTop:16}}>
               <Card>
                 <CardHeader>
                   <CardTitle>Feedback by Category</CardTitle>
@@ -253,33 +229,29 @@ export default function AdminDashboard() {
                 </CardHeader>
                 <CardContent>
                  <ResponsiveContainer width="100%" height={300}>
-  <PieChart>
-    <Pie
-      data={analytics.categoryBreakdown}
-      dataKey="count"
-      nameKey="category"
-      cx="50%"
-      cy="50%"
-      outerRadius={100}
-      label
-    >
-      {analytics.categoryBreakdown.map((_, index) => (
-        <Cell
-          key={index}
-          fill={COLORS[index % COLORS.length]}
-        />
-      ))}
-    </Pie>
-    <Tooltip />
-  </PieChart>
-</ResponsiveContainer>
+                  <PieChart>
+                    <Pie
+                      data={analytics.categoryBreakdown}
+                      dataKey="count"
+                      nameKey="category"
+                      cx="50%"
+                      cy="50%"
+                      outerRadius={100}
+                      label
+                    >
+                      {analytics.categoryBreakdown.map((_, index) => (
+                        <Cell key={index} fill={COLORS[index % COLORS.length]} />
+                      ))}
+                    </Pie>
+                    <Tooltip />
+                  </PieChart>
+                </ResponsiveContainer>
                 </CardContent>
               </Card>
 
             </div>
           </TabsContent>
 
-          {/* RECENT FEEDBACKS */}
           <TabsContent value="feedbacks">
             <Card>
               <CardHeader>
@@ -314,18 +286,14 @@ export default function AdminDashboard() {
             </Card>
           </TabsContent>
 
-          {/* BY CATEGORY */}
           <TabsContent value="categories">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid" style={{gridTemplateColumns:'repeat(3,1fr)',gap:18}}>
               {analytics.categoryBreakdown.map((cat, index) => (
                 <Card key={cat.category}>
                   <CardHeader>
                     <CardTitle className="flex justify-between items-center">
                       {cat.category}
-                      <div
-                        className="h-3 w-3 rounded-full"
-                        style={{ backgroundColor: COLORS[index % COLORS.length] }}
-                      />
+                      <div className="h-3 w-3 rounded-full" style={{ backgroundColor: COLORS[index % COLORS.length] }} />
                     </CardTitle>
                     <CardDescription>Performance Metrics</CardDescription>
                   </CardHeader>

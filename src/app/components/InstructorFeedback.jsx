@@ -2,11 +2,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useForm, Controller } from 'react-hook-form';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
-import { Button } from './ui/button';
-import { Label } from './ui/label';
-import { Textarea } from './ui/textarea';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 import { authService } from '../services/authService';
 import { feedbackService } from '../services/feedbackService';
 import { mockInstructors } from '../data/mockData';
@@ -88,69 +83,51 @@ export default function InstructorFeedback() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div>
 
-      <header className="bg-white border-b border-gray-200">
-        <div className="max-w-3xl mx-auto px-4 py-4">
-          <Button variant="ghost" onClick={() => navigate('/student')}>
-            <ArrowLeft className="h-4 w-4 mr-2" />
-            Back to Dashboard
-          </Button>
+      <header className="header">
+        <div className="brand">
+          <button className="btn-outline" onClick={() => navigate('/student')}>
+            <ArrowLeft style={{width:16,height:16,marginRight:8}} /> Back
+          </button>
         </div>
       </header>
 
-      <div className="max-w-3xl mx-auto px-4 py-8">
-        <Card>
-          <CardHeader>
-            <CardTitle>Instructor Feedback</CardTitle>
-            <CardDescription>
-              Evaluate your instructor's teaching effectiveness
-            </CardDescription>
-          </CardHeader>
+      <div className="container">
+        <div className="card">
+          <div style={{marginBottom:8}}>
+            <h2 style={{margin:0}}>Instructor Feedback</h2>
+            <div style={{color:'#64748b',fontSize:13}}>Evaluate your instructor's teaching effectiveness</div>
+          </div>
 
-          <CardContent>
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+          <div>
+            <form onSubmit={handleSubmit(onSubmit)} style={{display:'grid',gap:16}}>
 
               {/* Instructor Selection */}
-              <div className="space-y-2">
-                <Label>Select Instructor</Label>
-
+              <div>
+                <label style={{display:'block',fontWeight:600,marginBottom:6}}>Select Instructor</label>
                 <Controller
                   name="instructorId"
                   control={control}
                   rules={{ required: "Please select an instructor" }}
                   render={({ field }) => (
-                    <Select
-                      value={field.value}
-                      onValueChange={field.onChange}
-                    >
-                      <SelectTrigger>
-                        <SelectValue placeholder="Choose an instructor" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {mockInstructors.map((instructor) => (
-                          <SelectItem
-                            key={instructor.id}
-                            value={instructor.id}
-                          >
-                            {instructor.name} - {instructor.department}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
+                    <select className="form-input" value={field.value || ''} onChange={e => field.onChange(e.target.value)}>
+                      <option value="">Choose an instructor</option>
+                      {mockInstructors.map((instructor) => (
+                        <option key={instructor.id} value={instructor.id}>{instructor.name} - {instructor.department}</option>
+                      ))}
+                    </select>
                   )}
                 />
 
                 {errors.instructorId && (
-                  <p className="text-sm text-red-600">
-                    {errors.instructorId.message}
-                  </p>
+                  <p style={{color:'#ef4444',fontSize:13}}>{errors.instructorId.message}</p>
                 )}
               </div>
 
               {/* Instructor Details */}
               {selectedInstructorId && (
-                <div className="p-4 bg-gray-50 rounded-lg border">
+                <div className="card" style={{padding:12}}>
                   {(() => {
                     const instructor = mockInstructors.find(
                       (i) => i.id === selectedInstructorId
@@ -185,9 +162,8 @@ export default function InstructorFeedback() {
               )}
 
               {/* Rating */}
-              <div className="space-y-2">
-                <Label>Overall Rating</Label>
-
+              <div>
+                <div style={{fontWeight:600,marginBottom:6}}>Overall Rating</div>
                 <Controller
                   name="rating"
                   control={control}
@@ -196,7 +172,7 @@ export default function InstructorFeedback() {
                     min: { value: 1, message: "Please select a rating" }
                   }}
                   render={({ field }) => (
-                    <div className="flex items-center gap-2">
+                    <div style={{display:'flex',gap:8,alignItems:'center'}}>
                       {[1, 2, 3, 4, 5].map((star) => (
                         <button
                           key={star}
@@ -207,15 +183,9 @@ export default function InstructorFeedback() {
                           }}
                           onMouseEnter={() => setHoveredRating(star)}
                           onMouseLeave={() => setHoveredRating(0)}
-                          className="transition-transform hover:scale-110"
+                          style={{background:'transparent',border:0,cursor:'pointer'}}
                         >
-                          <Star
-                            className={`h-8 w-8 ${
-                              star <= (hoveredRating || ratingUI)
-                                ? 'fill-yellow-400 text-yellow-400'
-                                : 'text-gray-300'
-                            }`}
-                          />
+                          <Star style={{width:28,height:28, color: star <= (hoveredRating || ratingUI) ? '#f59e0b' : '#d1d5db'}} />
                         </button>
                       ))}
                     </div>
@@ -223,16 +193,13 @@ export default function InstructorFeedback() {
                 />
 
                 {errors.rating && (
-                  <p className="text-sm text-red-600">
-                    {errors.rating.message}
-                  </p>
+                  <p style={{color:'#ef4444',fontSize:13}}>{errors.rating.message}</p>
                 )}
               </div>
 
               {/* Comments */}
-              <div className="space-y-2">
-                <Label>Your Feedback</Label>
-
+              <div>
+                <label style={{display:'block',fontWeight:600,marginBottom:6}}>Your Feedback</label>
                 <Controller
                   name="comments"
                   control={control}
@@ -243,44 +210,23 @@ export default function InstructorFeedback() {
                       "Please provide feedback (at least 10 characters)"
                   }}
                   render={({ field }) => (
-                    <Textarea
-                      {...field}
-                      rows={6}
-                      placeholder="Please share your thoughts on teaching effectiveness, communication skills, availability, responsiveness, etc."
-                    />
+                    <textarea className="form-input" {...field} rows={6} placeholder="Please share your thoughts on teaching effectiveness, communication skills, availability, responsiveness, etc." />
                   )}
                 />
 
                 {errors.comments && (
-                  <p className="text-sm text-red-600">
-                    {errors.comments.message}
-                  </p>
+                  <p style={{color:'#ef4444',fontSize:13}}>{errors.comments.message}</p>
                 )}
               </div>
 
               {/* Buttons */}
-              <div className="flex gap-3">
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() => navigate('/student')}
-                  className="flex-1"
-                >
-                  Cancel
-                </Button>
-
-                <Button
-                  type="submit"
-                  className="flex-1"
-                  disabled={isSubmitting}
-                >
-                  {isSubmitting ? "Submitting..." : "Submit Feedback"}
-                </Button>
+              <div style={{display:'flex',gap:12}}>
+                <button type="button" className="btn-outline" style={{flex:1}} onClick={() => navigate('/student')}>Cancel</button>
+                <button type="submit" className="btn" style={{flex:1}} disabled={isSubmitting}>{isSubmitting ? 'Submitting...' : 'Submit Feedback'}</button>
               </div>
-
             </form>
-          </CardContent>
-        </Card>
+          </div>
+        </div>
       </div>
     </div>
   );

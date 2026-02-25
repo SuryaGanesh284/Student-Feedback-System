@@ -5,6 +5,7 @@ import StudentDashboard from './components/StudentDashboard';
 import CourseFeedback from './components/CourseFeedback';
 import InstructorFeedback from './components/InstructorFeedback';
 import ServiceFeedback from './components/ServiceFeedback';
+import InteractiveLayout from './components/InteractiveLayout';
 
 export const router = createBrowserRouter([
   {
@@ -30,6 +31,10 @@ export const router = createBrowserRouter([
   {
     path: '/student/feedback/services',
     Component: ServiceFeedback
+  },
+  {
+    path: '/interactive',
+    Component: InteractiveLayout
   },
   {
     path: '*',

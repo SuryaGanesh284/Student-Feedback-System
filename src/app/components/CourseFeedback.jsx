@@ -1,11 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useForm, Controller } from 'react-hook-form';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
-import { Button } from './ui/button';
-import { Label } from './ui/label';
-import { Textarea } from './ui/textarea';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 import { authService } from '../services/authService';
 import { feedbackService } from '../services/feedbackService';
 import { mockCourses } from '../data/mockData';
@@ -84,66 +79,51 @@ export default function CourseFeedback() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div>
 
-      <header className="bg-white border-b border-gray-200">
-        <div className="max-w-3xl mx-auto px-4 py-4">
-          <Button variant="ghost" onClick={() => navigate('/student')}>
-            <ArrowLeft className="h-4 w-4 mr-2" />
-            Back to Dashboard
-          </Button>
+      <header className="header">
+        <div className="brand">
+          <button className="btn-outline" onClick={() => navigate('/student')}>
+            <ArrowLeft style={{width:16,height:16,marginRight:8}} /> Back
+          </button>
         </div>
       </header>
 
-      <div className="max-w-3xl mx-auto px-4 py-8">
-        <Card>
-          <CardHeader>
-            <CardTitle>Course Feedback</CardTitle>
-            <CardDescription>
-              Share your experience and help improve course quality
-            </CardDescription>
-          </CardHeader>
+      <div className="container">
+        <div className="card">
+          <div style={{marginBottom:8}}>
+            <h2 style={{margin:0}}>Course Feedback</h2>
+            <div style={{color:'#64748b',fontSize:13}}>Share your experience and help improve course quality</div>
+          </div>
 
-          <CardContent>
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+          <div>
+            <form onSubmit={handleSubmit(onSubmit)} style={{display:'grid',gap:16}}>
 
               {/* Course Selection */}
-              <div className="space-y-2">
-                <Label>Select Course</Label>
-
+              <div>
+                <label style={{display:'block',fontWeight:600,marginBottom:6}}>Select Course</label>
                 <Controller
                   name="courseId"
                   control={control}
                   rules={{ required: "Please select a course" }}
                   render={({ field }) => (
-                    <Select
-                      value={field.value}
-                      onValueChange={field.onChange}
-                    >
-                      <SelectTrigger>
-                        <SelectValue placeholder="Choose a course" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {mockCourses.map((course) => (
-                          <SelectItem key={course.id} value={course.id}>
-                            {course.code} - {course.name}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
+                    <select className="form-input" value={field.value || ''} onChange={e => field.onChange(e.target.value)}>
+                      <option value="">Choose a course</option>
+                      {mockCourses.map((course) => (
+                        <option key={course.id} value={course.id}>{course.code} - {course.name}</option>
+                      ))}
+                    </select>
                   )}
                 />
 
                 {errors.courseId && (
-                  <p className="text-sm text-red-600">
-                    {errors.courseId.message}
-                  </p>
+                  <p style={{color:'#ef4444',fontSize:13}}>{errors.courseId.message}</p>
                 )}
               </div>
 
               {/* Course Preview */}
               {selectedCourseId && (
-                <div className="p-4 bg-gray-50 rounded-lg border">
+                <div className="card" style={{padding:12}}>
                   {(() => {
                     const course = mockCourses.find(c => c.id === selectedCourseId);
                     return course ? (
@@ -167,8 +147,8 @@ export default function CourseFeedback() {
               )}
 
               {/* Rating */}
-              <div className="space-y-2">
-                <Label>Overall Rating</Label>
+              <div>
+                <div style={{fontWeight:600,marginBottom:6}}>Overall Rating</div>
 
                 <Controller
                   name="rating"
@@ -178,7 +158,7 @@ export default function CourseFeedback() {
                     min: { value: 1, message: "Please select a rating" }
                   }}
                   render={({ field }) => (
-                    <div className="flex items-center gap-2">
+                    <div style={{display:'flex',gap:8,alignItems:'center'}}>
                       {[1, 2, 3, 4, 5].map((star) => (
                         <button
                           key={star}
@@ -189,14 +169,10 @@ export default function CourseFeedback() {
                           }}
                           onMouseEnter={() => setHoveredRating(star)}
                           onMouseLeave={() => setHoveredRating(0)}
-                          className="transition-transform hover:scale-110"
+                          style={{background:'transparent',border:0,cursor:'pointer'}}
                         >
                           <Star
-                            className={`h-8 w-8 ${
-                              star <= (hoveredRating || ratingUI)
-                                ? 'fill-yellow-400 text-yellow-400'
-                                : 'text-gray-300'
-                            }`}
+                            style={{width:28,height:28, color: star <= (hoveredRating || ratingUI) ? '#f59e0b' : '#d1d5db'}}
                           />
                         </button>
                       ))}
@@ -205,16 +181,13 @@ export default function CourseFeedback() {
                 />
 
                 {errors.rating && (
-                  <p className="text-sm text-red-600">
-                    {errors.rating.message}
-                  </p>
+                  <p style={{color:'#ef4444',fontSize:13}}>{errors.rating.message}</p>
                 )}
               </div>
 
               {/* Comments */}
-              <div className="space-y-2">
-                <Label>Your Feedback</Label>
-
+              <div>
+                <label style={{display:'block',fontWeight:600,marginBottom:6}}>Your Feedback</label>
                 <Controller
                   name="comments"
                   control={control}
@@ -226,7 +199,8 @@ export default function CourseFeedback() {
                     }
                   }}
                   render={({ field }) => (
-                    <Textarea
+                    <textarea
+                      className="form-input"
                       {...field}
                       rows={6}
                       placeholder="Please share your thoughts on the course content, teaching methods, materials, workload, etc."
@@ -235,35 +209,18 @@ export default function CourseFeedback() {
                 />
 
                 {errors.comments && (
-                  <p className="text-sm text-red-600">
-                    {errors.comments.message}
-                  </p>
+                  <p style={{color:'#ef4444',fontSize:13}}>{errors.comments.message}</p>
                 )}
               </div>
 
               {/* Buttons */}
-              <div className="flex gap-3">
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() => navigate('/student')}
-                  className="flex-1"
-                >
-                  Cancel
-                </Button>
-
-                <Button
-                  type="submit"
-                  className="flex-1"
-                  disabled={isSubmitting}
-                >
-                  {isSubmitting ? "Submitting..." : "Submit Feedback"}
-                </Button>
+              <div style={{display:'flex',gap:12}}>
+                <button type="button" className="btn-outline" style={{flex:1}} onClick={() => navigate('/student')}>Cancel</button>
+                <button type="submit" className="btn" style={{flex:1}} disabled={isSubmitting}>{isSubmitting ? 'Submitting...' : 'Submit Feedback'}</button>
               </div>
-
             </form>
-          </CardContent>
-        </Card>
+          </div>
+        </div>
       </div>
     </div>
   );

@@ -45,106 +45,75 @@ export default function StudentDashboard() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <header className="bg-white border-b border-gray-200 sticky top-0 z-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
-          <div>
-            <h1 className="text-2xl font-bold text-gray-900">Student Dashboard</h1>
-            <p className="text-sm text-gray-600">Welcome back, {user?.name}</p>
-          </div>
-          <Button variant="outline" onClick={handleLogout}>
-            <LogOut className="h-4 w-4 mr-2" />
-            Logout
-          </Button>
+    <div>
+      <header className="header">
+        <div>
+          <h1 style={{margin:0,fontSize:20,fontWeight:700}}>Student Dashboard</h1>
+          <div style={{color:'#64748b',fontSize:13}}>Welcome back, {user?.name}</div>
+        </div>
+        <div>
+          <button className="btn-outline" onClick={handleLogout}><LogOut style={{width:16,height:16,marginRight:8}}/> Logout</button>
         </div>
       </header>
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="container">
         {/* Welcome Card */}
-        <Card className="mb-8 bg-gradient-to-r from-indigo-500 to-purple-600 text-white">
-          <CardHeader>
-            <div className="flex items-start justify-between">
-              <div>
-                <CardTitle className="text-white">Your Voice Matters</CardTitle>
-                <CardDescription className="text-indigo-100 mt-2">
-                  Help improve your educational experience by sharing your feedback
-                </CardDescription>
-              </div>
-              <MessageSquare className="h-8 w-8 text-white opacity-80" />
+        <div className="card" style={{background:'linear-gradient(90deg,#6366f1,#7c3aed)',color:'white'}}>
+          <div style={{display:'flex',justifyContent:'space-between',alignItems:'start'}}>
+            <div>
+              <div style={{fontSize:18,fontWeight:700}}>Your Voice Matters</div>
+              <div style={{opacity:0.9,marginTop:6}}>Help improve your educational experience by sharing your feedback</div>
             </div>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
-              <div className="bg-white/20 rounded-lg p-3 backdrop-blur-sm">
-                <div className="text-2xl font-bold">5</div>
-                <div className="text-sm text-indigo-100">Courses</div>
-              </div>
-              <div className="bg-white/20 rounded-lg p-3 backdrop-blur-sm">
-                <div className="text-2xl font-bold">3</div>
-                <div className="text-sm text-indigo-100">Feedbacks Given</div>
-              </div>
-              <div className="bg-white/20 rounded-lg p-3 backdrop-blur-sm">
-                <div className="text-2xl font-bold">ODD SEM 2026</div>
-                <div className="text-sm text-indigo-100">Current Semester</div>
-              </div>
+            <MessageSquare style={{width:32,height:32,opacity:0.85}} />
+          </div>
+
+          <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:12,marginTop:14}}>
+            <div style={{background:'rgba(255,255,255,0.12)',padding:12,borderRadius:10}}>
+              <div style={{fontSize:20,fontWeight:700}}>5</div>
+              <div style={{fontSize:13,opacity:0.9}}>Courses</div>
             </div>
-          </CardContent>
-        </Card>
+            <div style={{background:'rgba(255,255,255,0.12)',padding:12,borderRadius:10}}>
+              <div style={{fontSize:20,fontWeight:700}}>3</div>
+              <div style={{fontSize:13,opacity:0.9}}>Feedbacks Given</div>
+            </div>
+            <div style={{background:'rgba(255,255,255,0.12)',padding:12,borderRadius:10}}>
+              <div style={{fontSize:20,fontWeight:700}}>ODD SEM 2026</div>
+              <div style={{fontSize:13,opacity:0.9}}>Current Semester</div>
+            </div>
+          </div>
+        </div>
 
         {/* Feedback Options */}
-        <div>
-          <h2 className="text-xl font-semibold mb-4">Submit Feedback</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div style={{marginTop:20}}>
+          <h2 style={{margin:0,fontSize:16,fontWeight:600}}>Submit Feedback</h2>
+          <div className="grid" style={{gridTemplateColumns:'repeat(3,1fr)',gap:18,marginTop:12}}>
             {feedbackOptions.map((option) => (
-              <Card
-                key={option.title}
-                className="hover:shadow-lg transition-shadow cursor-pointer group"
-                onClick={() => navigate(option.path)}
-              >
-                <CardHeader>
-                  <div className={`${option.color} w-12 h-12 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
-                    <option.icon className="h-6 w-6 text-white" />
+              <div key={option.title} className="card" style={{cursor:'pointer'}} onClick={() => navigate(option.path)}>
+                <div style={{display:'flex',flexDirection:'column',gap:10}}>
+                  <div style={{width:48,height:48,borderRadius:10,display:'flex',alignItems:'center',justifyContent:'center',background: option.color==='bg-blue-500'? '#2563eb': option.color==='bg-green-500' ? '#10b981' : '#7c3aed'}}>
+                    <option.icon style={{width:20,height:20,color:'white'}} />
                   </div>
-                  <CardTitle>{option.title}</CardTitle>
-                  <CardDescription>{option.description}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <Button variant="outline" className="w-full">
-                    Start Feedback
-                  </Button>
-                </CardContent>
-              </Card>
+                  <div style={{fontWeight:700}}>{option.title}</div>
+                  <div style={{color:'#64748b',fontSize:13}}>{option.description}</div>
+                  <div>
+                    <button className="btn-outline" style={{width:'100%',marginTop:8}}>Start Feedback</button>
+                  </div>
+                </div>
+              </div>
             ))}
           </div>
         </div>
 
         {/* Info Section */}
-        <Card className="mt-8">
-          <CardHeader>
-            <CardTitle>Why Your Feedback Matters</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <ul className="space-y-3 text-sm text-gray-600">
-              <li className="flex items-start gap-2">
-                <div className="h-2 w-2 rounded-full bg-indigo-500 mt-1.5" />
-                <span>Help instructors improve their teaching methods and course content</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <div className="h-2 w-2 rounded-full bg-indigo-500 mt-1.5" />
-                <span>Contribute to enhancing campus services and facilities</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <div className="h-2 w-2 rounded-full bg-indigo-500 mt-1.5" />
-                <span>Shape the future educational experience for yourself and others</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <div className="h-2 w-2 rounded-full bg-indigo-500 mt-1.5" />
-                <span>All feedback is anonymous and confidential</span>
-              </li>
-            </ul>
-          </CardContent>
-        </Card>
+        <div className="card" style={{marginTop:20}}>
+          <div style={{fontWeight:700,marginBottom:8}}>Why Your Feedback Matters</div>
+          <ul style={{margin:0,paddingLeft:16,color:'#64748b'}}>
+            <li style={{marginBottom:8}}>Help instructors improve their teaching methods and course content</li>
+            <li style={{marginBottom:8}}>Contribute to enhancing campus services and facilities</li>
+            <li style={{marginBottom:8}}>Shape the future educational experience for yourself and others</li>
+            <li style={{marginBottom:8}}>All feedback is anonymous and confidential</li>
+          </ul>
+        </div>
       </div>
     </div>
   );

@@ -1,11 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
-import { Button } from './ui/button';
-import { Input } from './ui/input';
-import { Label } from './ui/label';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 import { authService } from '../services/authService';
-import { GraduationCap } from 'lucide-react';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -30,58 +25,46 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
-      <Card className="w-full max-w-md">
-        <CardHeader className="text-center">
-          <div className="flex justify-center mb-4">
-            <div className="p-3 bg-indigo-600 rounded-full">
-              <GraduationCap className="h-8 w-8 text-white" />
-            </div>
-          </div>
-          <CardTitle>Student Feedback System</CardTitle>
-          <CardDescription>
-            Sign in to submit feedback or view analytics
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleLogin} className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
-              <Input
-                id="email"
-                type="email"
-                placeholder="email@university.edu"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
-              <Input
-                id="password"
-                type="password"
-                placeholder="Enter your password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-              />
-            </div>
-            {error && (
-              <p className="text-sm text-red-600">{error}</p>
-            )}
-            <Button type="submit" className="w-full">
-              Sign In
-            </Button>
-          </form>
+    <div style={{minHeight:'100vh',display:'flex',alignItems:'center',justifyContent:'center',padding:24}}>
+      <div className="card" style={{maxWidth:420,width:'100%'}}>
+        <div style={{textAlign:'center',paddingBottom:8}}>
+          <div className="logo" style={{margin:'0 auto'}}>FS</div>
+          <h2 style={{marginTop:12,fontSize:20}}>Student Feedback System</h2>
+          <p style={{color:'#64748b'}}>Sign in to submit feedback or view analytics</p>
+        </div>
 
-          <div className="mt-6 p-4 bg-gray-50 rounded-lg space-y-2">
-            
-             
-           
-          </div>
-        </CardContent>
-      </Card>
+        <div style={{paddingTop:8}}>
+          <form onSubmit={handleLogin} style={{display:'grid',gap:12}}>
+            <input
+              className="form-input"
+              id="email"
+              type="email"
+              placeholder="email@university.edu"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+
+            <input
+              className="form-input"
+              id="password"
+              type="password"
+              placeholder="Enter your password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            />
+
+            {error && (
+              <p style={{color:'#ef4444',fontSize:13}}>{error}</p>
+            )}
+
+            <button type="submit" className="btn" style={{width:'100%'}}>
+              Sign In
+            </button>
+          </form>
+        </div>
+      </div>
     </div>
   );
 }
